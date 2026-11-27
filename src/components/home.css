@@ -4,7 +4,9 @@
   position: relative;
   width: 100%;
   min-height: 100vh;
-  overflow: auto;
+  min-height: 100svh;
+  overflow-x: hidden;
+  overflow-y: auto;
   z-index: 1;
 }
 
@@ -24,7 +26,7 @@
 
 
 .hero-stage {
-  padding-top: 50px;
+  padding-top: 40%;
   position: relative;
   width: 100%;
   height: clamp(380px, 52vh, 540px);
@@ -37,21 +39,17 @@
 
 .hero-title {
   position: absolute;
+  padding-top: 10%;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
   width: 100%;
   margin: 0;
-  padding: 0;
   font-family: 'Bebas Neue', 'Impact', sans-serif;
-  font-size: clamp(4.8rem, 15.5vw, 12.5rem);
+  font-size: clamp(3.1rem, 15.5vw, 12.5rem);
   font-weight: 700;
   line-height: 0.82;
-  letter-spacing: clamp(1px, 0.4vw, 5px);
-  text-transform: uppercase;
-  text-align: center;
-  white-space: nowrap;
-  user-select: none;
+  letter-spacing: clamp(1rem, 1rem, 1.5em);
 }
 
 .hero-title--bg {
@@ -62,9 +60,8 @@
 .profil-pic {
   position: relative;
   z-index: 2;
-  height: 500px;
-  width: 500px;
-  max-width: 90vw;
+  height: min(500px, 62vw);
+  width: min(500px, 82vw);
   display: flex;
   justify-content: center;
   align-items: flex-end;
@@ -78,9 +75,123 @@
   pointer-events: none;
 }
 
+.hero-text-type {
+  width: calc(100% - 32px);
+  max-width: 900px;
+  min-height: 1.5em;
+  margin: 8px auto 0;
+  padding: 0 8px;
+  color: #eaffea;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: clamp(1.1rem, 3.2vw, 2rem);
+  line-height: 1.45;
+  text-align: center;
+  text-wrap: balance;
+}
+
 .logoloop-container {
-  padding-top: 100px;
-  height: 200px;
+  padding-top: 48px;
+  height: 160px;
   position: relative;
   overflow: hidden;
+}
+
+.projects-swap-stage {
+  width: min(calc(100% - 32px), 760px);
+  height: clamp(360px, 52vh, 500px);
+  margin: 24px auto 0;
+}
+
+.home-container footer {
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .hero-stage {
+    height: clamp(300px, 48svh, 420px);
+    padding-top: 64px;
+  }
+
+  .profil-pic {
+    height: min(420px, 70vw);
+    width: min(420px, 88vw);
+    max-width: 88vw;
+    max-height: 70vw;
+  }
+
+  .hero-title {
+    font-size: clamp(2.8rem, 16vw, 7rem);
+    letter-spacing: clamp(0px, 0.25vw, 3px);
+    -webkit-text-stroke-width: 1.5px;
+  }
+
+  .hero-text-type {
+    width: calc(100% - 24px);
+    margin-top: 4px;
+  }
+
+  .logoloop-container {
+    padding-top: 28px;
+    height: 128px;
+  }
+
+  .projects-swap-stage {
+    width: calc(100% - 24px);
+    height: clamp(320px, 48svh, 420px);
+    margin-top: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-stage {
+    height: clamp(270px, 43svh, 340px);
+    padding-top: 52px;
+  }
+
+  .profil-pic {
+    height: min(350px, 68vw);
+    width: min(350px, 90vw);
+    max-width: 90vw;
+    max-height: 68vw;
+  }
+
+  .hero-title {
+    font-size: clamp(2.35rem, 16vw, 4.2rem);
+  }
+
+  .hero-text-type {
+    font-size: clamp(0.95rem, 4.5vw, 1.15rem);
+  }
+
+  .logoloop-container {
+    height: 112px;
+  }
+
+  .projects-swap-stage {
+    height: clamp(280px, 42svh, 360px);
+  }
+}
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .hero-stage {
+    height: 280px;
+    padding-top: 54px;
+  }
+
+  .profil-pic {
+    height: 240px;
+    width: 240px;
+  }
+
+  .projects-swap-stage {
+    height: 300px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-container *,
+  .home-container *::before,
+  .home-container *::after {
+    scroll-behavior: auto !important;
+  }
 }

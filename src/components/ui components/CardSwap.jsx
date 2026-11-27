@@ -117,7 +117,7 @@ const ItemCard = ({ item }) => (
       )}
       {item.image && (
         <div className="card-swap-media">
-          <img src={item.image} alt={item.alt ?? item.title ?? ''} draggable={true} />
+          <img src={item.image} alt={item.alt ?? item.title ?? ''} draggable={false} />
         </div>
       )}
     </div>
@@ -282,15 +282,9 @@ const CardSwap = forwardRef(
 
       const targetOf = (card, s, time) => {
         if (card.phase === 'exit') {
-          const reach = Math.min(s.width * 0.45, 180);
-          const backSlot = slot(Math.min(count - 1, s.visible), s);
-          return { 
-            x: (card.dir.x !== 0 ? card.dir.x : -1) * reach, 
-            y: card.dir.y !== 0 && card.dir.x !== 0 ? card.dir.y * (s.height * 0.3) : 0, 
-            z: backSlot.z - 40, 
-            r: card.tilt || -4, 
-            p: 0 
-          };
+          const base = slot(0, s);
+          const reach = clearance(s, card.dir) * 1.3;
+          return { x: base.x + card.dir.x * reach, y: base.y + card.dir.y * reach, z: base.z, r: card.tilt, p: 0 };
         }
         if (card.phase === 'enter') {
           const base = slot(0, s);
@@ -371,7 +365,7 @@ const CardSwap = forwardRef(
         const spreadTarget = state.hovered && !reduce ? s.hoverSpread : 0;
         [state.spread, state.spreadV] = scalar(state.spread, state.spreadV, spreadTarget, TAU * 1.4, 0.9, dt);
         [state.px, state.pvx] = scalar(state.px, state.pvx, reduce ? 0 : state.tx, TAU * 1.1, 1, dt);
-        [state.py, state.pvy] = scalar(state.py, state.py, reduce ? 0 : state.ty, TAU * 1.1, 1, dt);
+        [state.py, state.pvy] = scalar(state.py, state.pvy, reduce ? 0 : state.ty, TAU * 1.1, 1, dt);
         if (
           Math.abs(state.spread - spreadTarget) > 0.0005 ||
           Math.abs(state.spreadV) > 0.0005 ||
@@ -394,9 +388,8 @@ const CardSwap = forwardRef(
           integrate(card, target, moving ? exitOmega : restOmega, moving ? 1 : restZeta, dt);
           if (card.phase === 'exit') {
             const base = slot(0, s);
-            const reach = Math.min(s.width * 0.45, 180);
-            const dist = Math.abs(card.x - base.x);
-            if (dist >= reach * 0.95) {
+            const travelled = (card.x - base.x) * card.dir.x + (card.y - base.y) * card.dir.y;
+            if (travelled >= clearance(s, card.dir)) {
               card.phase = 'rest';
               card.top = 0;
               card.hold = 0;
@@ -534,6 +527,7 @@ const CardSwap = forwardRef(
           const nx = clamp((point.x / Math.max(1, point.w)) * 2 - 1, -1, 1);
           const ny = clamp((point.y / Math.max(1, point.h)) * 2 - 1, -1, 1);
           state.tx = nx * s.parallax * 0.35 * s.bounds.width;
+          state.ty = ny * s.parallax * 0.35 * s.bounds.height;
 
           state.hovered = true;
           const overCard = Boolean(event.target.closest?.('[data-swap-index]'));

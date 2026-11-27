@@ -23,7 +23,7 @@ function LandPage() {
           scanlineStrength={0.55}
           scanlineFrequency={240}
           maskStrength={0.55}
-          bloom={1.3}
+          bloom={1.5}
           rgbShift={0.004}
           vignette={0.5}
           mouseReact={false}

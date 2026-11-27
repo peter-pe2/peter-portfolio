@@ -1,0 +1,131 @@
+/* Navigation Bar Styling */
+
+
+.site-nav {
+  position: fixed;
+  top: max(12px, env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  font-family: var(--sans, system-ui, -apple-system, sans-serif);
+  width: auto;
+  max-width: calc(100vw - 24px);
+}
+
+.site-nav__glass {
+  box-shadow: 0 10px 30px -10px rgba(255, 255, 255, 0.2), 0 0 0 1px rgba(255, 255, 255, 0.253);
+  max-width: 100%;
+}
+
+.site-nav__glass .glass-surface__content {
+  background-color:rgba(255, 255, 255, 0.1);
+  padding: 4px 6px;
+}
+
+.site-nav__list {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-width: 100%;
+}
+
+.site-nav__item {
+  position: relative;
+  list-style: none;
+  display: flex;
+  align-items: center;
+}
+
+.site-nav__pill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  pointer-events: none;
+  z-index: 0;
+}
+
+:root:not(.dark) .site-nav__pill {
+  background: rgba(0, 0, 0, 0.07);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.site-nav__link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  padding: 6px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  outline: none;
+  transition: color 0.2s ease;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.site-nav__label {
+  position: relative;
+  z-index: 1;
+  color: rgba(255, 255, 255, 0.65);
+  transition: color 0.2s ease;
+  letter-spacing: -0.01em;
+}
+
+:root:not(.dark) .site-nav__label {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.site-nav__link:hover .site-nav__label {
+  color: #fff;
+}
+
+:root:not(.dark) .site-nav__link:hover .site-nav__label {
+  color: #0d9410;
+}
+
+.site-nav__label--active {
+  color: #fff !important;
+  font-weight: 600;
+}
+
+:root:not(.dark) .site-nav__label--active {
+  color: #0d9410 !important;
+  font-weight: 600;
+}
+
+.focus-ring:focus-visible {
+  outline: 2px solid #0d9410;
+  outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+  .site-nav {
+    max-width: calc(100vw - 16px);
+  }
+
+  .site-nav__glass .glass-surface__content {
+    padding: 3px 4px;
+  }
+
+  .site-nav__link {
+    padding: 6px 11px;
+    font-size: 13px;
+  }
+}

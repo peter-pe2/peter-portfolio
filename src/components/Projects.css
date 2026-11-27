@@ -1,0 +1,76 @@
+.projects-page {
+  position: relative;
+  display: grid;
+  min-height: 100vh;
+  min-height: 100svh;
+  box-sizing: border-box;
+  place-items: center;
+  overflow-x: hidden;
+  padding: 112px 24px 48px;
+  background:
+    radial-gradient(ellipse at 50% 36%, rgba(13, 148, 16, 0.5), transparent 70%),
+    #0a0a0a;
+  color: #f3f4f6;
+}
+
+.projects-content {
+  width: min(100%, 900px);
+  margin: 0 auto;
+  text-align: center;
+}
+
+.projects-eyebrow {
+  margin: 0 0 8px;
+  color: #7aff7c;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.projects-title {
+  margin: 0;
+  color: #f3f4f6;
+  font-family: 'Bebas Neue', 'Impact', sans-serif;
+  font-size: clamp(3.5rem, 11vw, 7rem);
+  line-height: 0.95;
+}
+
+.projects-description {
+  margin: 14px 0 0;
+  color: rgba(243, 244, 246, 0.72);
+  font-size: clamp(0.95rem, 2.5vw, 1.1rem);
+}
+
+.projects-swap-stage {
+  width: min(100%, 760px);
+  height: min(500px, 55vh);
+  min-height: 400px;
+  margin: 8px auto 0;
+}
+
+@media (max-width: 600px) {
+  .projects-page {
+    padding: 104px 14px 32px;
+  }
+
+  .projects-swap-stage {
+    height: clamp(300px, 48svh, 420px);
+    min-height: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .projects-page {
+    padding: 92px 12px 24px;
+  }
+
+  .projects-title {
+    font-size: clamp(2.8rem, 15vw, 4.5rem);
+  }
+
+  .projects-swap-stage {
+    width: 100%;
+    height: clamp(280px, 44svh, 360px);
+  }
+}

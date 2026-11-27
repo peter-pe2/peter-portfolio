@@ -4,24 +4,12 @@ import AnimatedContent from "./ui components/AnimatedContent.jsx";
 import LogoLoop from "./ui components/LogoLoop.jsx";
 import HalftoneReveal from "./ui components/HalftoneReveal.jsx";
 import peterImg from "../assets/peter.png";
-import CardSwap, { Card } from "./ui components/CardSwap";
-import eventPlanningImg from "../assets/Screenshot 2026-11-17 034859.png";
-import ecommerce from "../assets/Screenshot 2026-11-17 040247.png";
-import SpecularButton from "./ui components/SpecularButton.jsx";
-import { useNavigate } from "react-router-dom";
-
-
-const items = [
-  {
-    title: "Event planning page",
-    image: eventPlanningImg,
-  },
-  {
-    title: "e-commerce page",
-    image: ecommerce,
-  },
-];
-
+import Nav from "./Nav.jsx";
+import TextType from "./ui components/TextType.jsx";
+import ContactCard from "./ui components/ContactCard.jsx";
+import CardSwap from "./ui components/CardSwap.jsx";
+import brandPreview from "../assets/Screenshot 2026-11-17 034859.png";
+import productPreview from "../assets/Screenshot 2026-11-17 040247.png";
 import {
   SiReact,
   SiNodedotjs,
@@ -30,6 +18,18 @@ import {
   SiJavascript,
   SiVite,
 } from "react-icons/si";
+const projects = [
+  {
+    title: "Visual identity",
+    image: brandPreview,
+    alt: "A letter P mark on a dark background with colorful light trails",
+  },
+  {
+    title: "Product storefront",
+    image: productPreview,
+    alt: "A wireless headphones product page",
+  },
+];
 
 const techLogos = [
   {
@@ -81,6 +81,9 @@ const imageLogos = [
 function Home() {
   return (
     <div className="home-container">
+      <header>
+        <Nav/>
+      </header>
       <div className="home-background">
         <LetterGlitch
           glitchColors={["#7aff7c", "#02cd06"]}
@@ -106,40 +109,56 @@ function Home() {
         stagger={0.08}
         threshold={0.1}
       >
-        <div className="portfolio-hero">
-          <div className="hero-stage">
-            <h1 className="hero-title hero-title--bg">PORTFOLIO</h1>
-            <div className="profil-pic">
-              <HalftoneReveal
-                src={peterImg}
-                mode="mono"
-                shape="ellipse"
-                cellSize={3}
-                angle={30}
-                inkColor="#0d9410"
-                paperColor="#0a0a0a"
-                revealRadius={80}
-                dotScale={1}
-                contrast={1}
-                brightness={0}
-                invert={false}
-                roughness={0}
-                misregistration={10}
-                fit="contain"
-                accentColor="#ff4f2a"
-                softness={0.5}
-                linger={1}
-                reverse={false}
-                clickBurst={false}
-                wander
-                intro
-              />
-            </div>
-            <h1 className="hero-title hero-title--fg" aria-hidden="true">
-              PORTFOLIO
-            </h1>
+        <div className="hero-stage">
+          <h1 className="hero-title hero-title--bg">PORTFOLIO</h1>
+          <div className="profil-pic">
+            <HalftoneReveal
+              src={peterImg}
+              mode="mono"
+              shape="ellipse"
+              cellSize={3}
+              angle={30}
+              inkColor="#0d9410"
+              paperColor="#0a0a0a"
+              revealRadius={80}
+              dotScale={1}
+              contrast={1}
+              brightness={0}
+              invert={false}
+              roughness={0}
+              misregistration={10}
+              fit="contain"
+              accentColor="#ff4f2a"
+              softness={0.5}
+              linger={1}
+              reverse={false}
+              clickBurst={false}
+              wander
+              intro
+            />
           </div>
+          <h1 className="hero-title hero-title--fg" aria-hidden="true">
+            PORTFOLIO
+          </h1>
         </div>
+        <TextType
+          className="hero-text-type"
+          text={["Hello", "welcome to my portfolio", "my name is Peter Beshoy"]}
+          typingSpeed={60}
+          pauseDuration={1500}
+          deletingSpeed={50}
+          deleteMode="backspace"
+          typeEffect="fade"
+          mistakes={0}
+          cursorStyle="bar"
+          cursorGlide
+          showCursor
+          cursorColor="currentColor"
+          prefixColor="currentColor"
+          cursorBlinkDuration={0.5}
+          cursorCharacter="_"
+          prefix=""
+        />
         <div className="logoloop-container">
           <LogoLoop
             logos={techLogos}
@@ -152,50 +171,18 @@ function Home() {
             ariaLabel="Technology partners"
           />
         </div>
-        <div style={{ paddingLeft: '500px', height: 600 }}>
+        <div className="projects-swap-stage">
           <CardSwap
-            items={items}
-            delay={4000}
-            cardDistance={60}
-            verticalDistance={70}
-            depth={90}
-            skewAmount={6}
-            visibleCards={4}
-            cardRadius={18}
-            carddelay={4000}
-            speed={1}
-            bounce={0.35}
-            parallax={0.5}
-            hoverSpread={0.12}
-            dim={0.5}
-            autoplay
-            pauseOnHover
-            draggable
+            items={projects}
+            width={420}
+            height={300}
+            visibleCards={2}
+            theme="dark"
           />
         </div>
-                <div className="button-container">
-          <SpecularButton
-            size="xl"
-            radius={80}
-            className="start-button"
-            tint="#083909ff"
-            tintOpacity={1}
-            textColor="#00ff05"
-            lineColor="#0d9410"
-            baseColor="#0d9410"
-            intensity={2}
-            idleIntensity={0.35}
-            shineSize={14}
-            shineFade={90}
-            thickness={1.5}
-            glow={1.4}
-            followMouse={false}
-            proximity={250}
-            onClick={() => navigate("/home")}
-          >
-            Start
-          </SpecularButton>
-        </div>
+        <footer>
+          <ContactCard />
+        </footer>
       </AnimatedContent>
     </div>
   );
