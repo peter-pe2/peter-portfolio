@@ -14,7 +14,7 @@ export function ContactCard() {
             <GradientASCII
               colors={["#0d9410", "#00ff04", "#00dc04", "#02cd06"]}
               shape="horizon"
-              characters=" =+xX0S8#@"
+              characters="01"
               cellSize={18}
               density={0.8}
             />

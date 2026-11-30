@@ -14,6 +14,7 @@ const NAV_ITEMS = [
   { label: "Home", href: "/home" },
   { label: "Projects", href: "/projects" },
   { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export function Nav() {

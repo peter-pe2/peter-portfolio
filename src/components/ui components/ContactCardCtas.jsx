@@ -1,62 +1,46 @@
-import { useState } from "react";
-import { LayoutGroup, motion } from "motion/react";
+import { LayoutGroup } from "motion/react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Mail, Check } from "lucide-react";
+import { ArrowRight, Download } from "lucide-react";
 
 const EASE = [0.22, 1, 0.36, 1];
 
-export function ContactCardCtas({ email = "peterbtalaat@gmail.com" }) {
-  const [copied, setCopied] = useState(false);
-
-  const handleCopy = () => {
-    if (navigator.clipboard) {
-      navigator.clipboard.writeText(email);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2200);
-    }
-  };
-
+export function ContactCardCtas({
+  cvUrl = "/Peter_CV.pdf",
+  cvFileName = "Peter_CV.pdf",
+}) {
   return (
     <LayoutGroup>
-      <motion.div
+      <div
         layout
         transition={{ layout: { duration: 0.55, ease: EASE } }}
         className="cta-group"
       >
-        <button
-          type="button"
-          onClick={handleCopy}
+        <a
+          href={cvUrl}
+          download={cvFileName}
           className="btn-primary focus-ring"
         >
-          {copied ? (
-            <>
-              <Check className="btn-primary__icon" aria-hidden="true" />
-              <span>Copied email!</span>
-            </>
-          ) : (
-            <>
-              <Mail className="btn-primary__icon" aria-hidden="true" />
-              <span>Get in touch</span>
-            </>
-          )}
-        </button>
+          <Download className="btn-primary__icon" aria-hidden="true" />
+          <span>my CV</span>
+        </a>
 
-        <motion.div
+        <div
           layout
           transition={{ layout: { duration: 0.55, ease: EASE } }}
         >
+          
           <Link
-            to="/projects"
+            to="/contact"
             className="btn-secondary btn-secondary--card focus-ring"
           >
-            <span>See projects</span>
+            <span>Contact me</span>
             <ArrowRight
               className="btn-secondary__arrow"
               aria-hidden="true"
             />
           </Link>
-        </motion.div>
-      </motion.div>
+        </div>
+      </div>
     </LayoutGroup>
   );
 }
